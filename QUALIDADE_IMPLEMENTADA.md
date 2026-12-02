@@ -101,3 +101,32 @@ node --check src/server.js
 node --check src/databaseQuality.js
 ```
 
+
+## 8. Correções do Plano de Gerenciamento da Qualidade (Projeto Final de GPS)
+
+Os defeitos e não conformidades registrados no Plano de Gerenciamento da Qualidade foram corrigidos no backend:
+
+| Registro | Correção |
+|---|---|
+| D01 / NC01 | Encerrar projeto verifica se o docente é o dono (403 para outros) e registra a ação na auditoria. |
+| D02 / NC02 | Criar e editar projeto exigem prazo de inscrição futuro; a candidatura é recusada após o prazo. Projeto concluído não pode ser editado. |
+| D03 / NC02 | Candidatura exige perfil mínimo (curso, período e habilidades). Links do perfil precisam começar com `http://` ou `https://`. |
+| D04 / NC01 / NC03 | Decisão sobre candidatura só pelo docente dono, com transições válidas; remover participante exige motivo; a ocupação de vagas usa transação e atualização condicional, então aceites repetidos ou simultâneos não ultrapassam o limite. |
+| D05 / NC04 | Suíte de testes automatizados da API (`backend/test/api.test.js`), cobrindo os casos T01 a T08 do plano. |
+
+Também foram feitos:
+
+- Lista de campos permitidos ao criar/editar projeto e perfil (o cliente não altera `docente_id`, `status`, `vagas_ocupadas` nem `user_id`).
+- Mural do projeto restrito ao docente dono.
+- Registro em auditoria de candidatura, decisão e encerramento (RN-16).
+- O `server.js` passou a apenas iniciar o servidor; as rotas ficam em `src/app.js` e as regras de negócio em `src/rules.js`.
+
+### Como rodar os testes
+
+```bash
+cd backend
+npm install
+npm test
+```
+
+Os testes usam um SQLite em memória (`NODE_ENV=test`) e não acessam o banco de produção.
