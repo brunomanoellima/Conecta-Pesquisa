@@ -73,7 +73,7 @@ Foram criadas as stored procedures:
 - `sp_count_applications_by_project`
 - `sp_list_open_projects`
 
-O backend tenta criar esses objetos automaticamente na inicialização. Caso o serviço gratuito de banco não permita criar views/procedures, o erro é registrado no console sem derrubar o servidor.
+Na versão atual, migrações PostgreSQL criam esses objetos antes do deploy e falhas interrompem a migração. As procedures MySQL foram convertidas em funções SQL no schema `conecta`. O servidor não altera o schema na inicialização.
 
 ## 6. Arquivos de ambiente
 
@@ -130,3 +130,15 @@ npm test
 ```
 
 Os testes usam um SQLite em memória (`NODE_ENV=test`) e não acessam o banco de produção.
+
+
+## 9. Migração para Supabase / PostgreSQL
+
+- Driver `pg` e conexão `DATABASE_URL`, com SSL e validação de certificado em conexões remotas.
+- Schema privado `conecta`, RLS e migrações transacionais versionadas.
+- Índices, views e funções PostgreSQL; scripts anteriores arquivados em `backend/sql/legacy-mysql/`.
+- Restrições de candidatura e perfil únicos e integridade de vagas no banco.
+- CORS configurável, readiness em `/api/ready` e fallback de rotas na Vercel.
+- Importação opcional do MySQL para destino vazio, preservando IDs e hashes.
+- A suíte pode executar em SQLite e em PostgreSQL dedicado; CI valida ambos e o build do front.
+- Guia de configuração em [DEPLOY_SUPABASE.md](DEPLOY_SUPABASE.md).

@@ -31,12 +31,11 @@ const app = express();
   - A URL de produção da Vercel;
   - URLs locais usadas durante desenvolvimento.
 */
+const allowedOrigins = (process.env.CORS_ORIGINS || 'https://conecta-pesquisa.vercel.app,http://localhost:3000,http://localhost:5173')
+  .split(',').map((origin) => origin.trim()).filter(Boolean);
+if (allowedOrigins.includes('*')) throw new Error('CORS_ORIGINS precisa listar URLs explícitas.');
 app.use(cors({
-  origin: [
-    'https://conecta-pesquisa.vercel.app',
-    'http://localhost:3000',
-    'http://localhost:5173'
-  ],
+  origin: allowedOrigins,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'Origin', 'X-Requested-With', 'Accept'],
   credentials: true
@@ -69,6 +68,16 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     message: 'API funcionando'
   });
+});
+
+// Readiness verifica também se as migrações e a conexão estão disponíveis.
+app.get('/api/ready', async (req, res) => {
+  try {
+    await User.count();
+    res.json({ status: 'ok', database: 'connected' });
+  } catch {
+    res.status(503).json({ status: 'unavailable', database: 'unavailable' });
+  }
 });
 
 // --- LOGS ---
@@ -823,7 +832,7 @@ app.get('/api/users/search', auth(['docente']), async (req, res) => {
       where: {
         role: 'discente',
         nome: {
-          [Op.like]: `%${nome}%`
+          [sequelize.getDialect() === 'postgres' ? Op.iLike : Op.like]: `%${nome}%`
         }
       },
       include: [{ model: Profile }]

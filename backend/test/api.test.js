@@ -6,7 +6,7 @@
 process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = 'segredo-de-teste';
 
-import { test, before, beforeEach } from 'node:test';
+import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 
@@ -34,7 +34,16 @@ const novoUsuario = async (role, perfilCompleto = true) => {
 const novoProjeto = (h, extra = {}) =>
   api.post('/api/projects').set(h).send({ titulo: 'Projeto de teste', tipo: 'PESQUISA', prazo_inscricao: amanha, vagas_totais: 1, ...extra });
 
-before(async () => { await sequelize.sync({ force: true }); });
+before(async () => {
+  if (sequelize.getDialect() === 'postgres') {
+    const { migrateDatabase } = await import('../src/migrations.js');
+    await migrateDatabase();
+    await migrateDatabase(); // Executar novamente não recria nem apaga tabelas.
+  } else {
+    await sequelize.sync({ force: true });
+  }
+});
+after(async () => { await sequelize.close(); });
 beforeEach(() => { seq += 100; });
 
 test('T01 – login e papéis: sem token 401, papel errado 403', async () => {
@@ -146,4 +155,28 @@ test('Mural: só o docente dono publica', async () => {
   const { body: p } = await novoProjeto(dono.h).expect(200);
   await api.post(`/api/projects/${p.id}/mural`).set(outro.h).send({ content: 'Aviso' }).expect(403);
   await api.post(`/api/projects/${p.id}/mural`).set(dono.h).send({ content: 'Aviso' }).expect(200);
+});
+
+
+test('Listagens, busca sem diferenciar maiúsculas, readiness e CORS', async () => {
+  const docente = await novoUsuario('docente');
+  const aluno = await novoUsuario('discente');
+  const { body: projeto } = await novoProjeto(docente.h).expect(200);
+  await api.get('/api/ready').expect(200);
+  const listagem = await api.get('/api/projects').set(docente.h).expect(200);
+  assert.ok(listagem.body.some((p) => p.id === projeto.id));
+  const busca = await api.get('/api/users/search?nome=DISCENTE').set(docente.h).expect(200);
+  assert.ok(busca.body.some((u) => u.id === aluno.id));
+  const allowed = await api.options('/api/projects').set('Origin', 'https://conecta-pesquisa.vercel.app').set('Access-Control-Request-Method', 'POST').expect(204);
+  assert.equal(allowed.headers['access-control-allow-origin'], 'https://conecta-pesquisa.vercel.app');
+  const denied = await api.options('/api/projects').set('Origin', 'https://outro.example').set('Access-Control-Request-Method', 'POST').expect(204);
+  assert.equal(denied.headers['access-control-allow-origin'], undefined);
+  if (sequelize.getDialect() === 'postgres') {
+    const [rows] = await sequelize.query('SELECT * FROM conecta.sp_list_open_projects()');
+    assert.ok(rows.some((p) => p.id === projeto.id));
+    const [rls] = await sequelize.query("SELECT relrowsecurity FROM pg_class WHERE oid = 'conecta.users'::regclass");
+    assert.equal(rls[0].relrowsecurity, true);
+    const [access] = await sequelize.query("SELECT EXISTS (SELECT FROM pg_namespace n, aclexplode(n.nspacl) acl WHERE n.nspname = 'conecta' AND acl.grantee = 0 AND acl.privilege_type = 'USAGE') AS allowed");
+    assert.equal(access[0].allowed, false);
+  }
 });

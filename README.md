@@ -2,6 +2,12 @@
 
 Plataforma web para conectar estudantes e docentes de diferentes cursos em projetos de pesquisa, extensão e inovação, formando equipes interdisciplinares com base em interesses e objetivos comuns.
 
+## Instalação e publicação
+
+O banco atual é **PostgreSQL no Supabase**; o frontend React/Vite pode ser publicado na **Vercel**. A API Express/Sequelize continua em um serviço Node, como o Render. Login, perfis, projetos, candidaturas e murais continuam usando a API.
+
+Consulte [DEPLOY_SUPABASE.md](DEPLOY_SUPABASE.md) para variáveis de ambiente, migrações, importação dos dados MySQL, testes e configuração das hospedagens. Os scripts MySQL antigos ficam em `backend/sql/legacy-mysql/` apenas como histórico.
+
 ---
 # 🐱‍💻 Equipe
 **Bruno - Nelio**
@@ -141,6 +147,8 @@ Projetos aprovados aparecem nesta seção.
 ![Casos de Uso](https://drive.google.com/uc?export=view&id=10tHVvIChhB3Eh-NRKNHoiVS0_-ylHpfb)
 
 ## 🖥️ Deployment
+
+A arquitetura atual está em [Supabase + Vercel](DEPLOY_SUPABASE.md#arquitetura). O diagrama externo abaixo é uma referência histórica.
 ![Deployment](https://drive.google.com/uc?export=view&id=1_0fqJt2d5U0uLflZyKU7ZjeFxN0musB-)
 
 ## 🔄 Sequência

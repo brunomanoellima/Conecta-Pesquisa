@@ -10,13 +10,14 @@ import { sequelize } from './database.js';
 const PORT = process.env.PORT || 3000;
 
 /*
-  Sincroniza os modelos Sequelize com o banco de dados e inicia o servidor.
+  Verifica a conexão PostgreSQL e inicia o servidor.
+  Execute npm run db:migrate antes; o servidor não altera o schema.
 
   Se a conexão com o banco falhar, o erro é exibido no console
   e a aplicação é encerrada para evitar execução inconsistente.
 */
 sequelize
-  .sync()
+  .authenticate()
   .then(() => {
     app.listen(PORT, () => {
       console.log(`Backend running on port ${PORT}`);
@@ -24,6 +25,6 @@ sequelize
     });
   })
   .catch((error) => {
-    console.error('Erro ao conectar/sincronizar com o banco:', error);
+    console.error('Erro ao conectar com o banco:', error.message);
     process.exit(1);
   });
