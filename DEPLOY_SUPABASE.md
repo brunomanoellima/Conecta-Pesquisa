@@ -6,12 +6,11 @@ Desde 2 de dezembro de 2026, o banco de dados da aplicação é **PostgreSQL**, 
 
 A API usa o driver `pg` para acessar o schema privado `conecta` por SSL, validando a cadeia de certificados com a CA fornecida pelo Supabase. A URI e as credenciais do banco ficam somente no backend.
 
-```mermaid
-flowchart LR
-  A[Navegador] --> B[React na Vercel]
-  B -->|HTTPS e JWT| C[API Express no Render]
-  C -->|PostgreSQL com SSL| D[PostgreSQL no Supabase: schema conecta]
-```
+![Diagrama de implantação UML do Conecta Pesquisa](docs/diagrams/deployment.svg)
+
+[Baixar PNG](docs/diagrams/deployment.png) · [Editar no diagrams.net](docs/diagrams/deployment.drawio)
+
+O navegador recebe os arquivos estáticos da Vercel por HTTPS e executa a aplicação React. As chamadas REST são enviadas diretamente à API no Render, usando HTTPS e JWT. A API se conecta ao PostgreSQL no Supabase pelo Session pooler, na porta 5432, com SSL/TLS e certificado CA validado.
 
 Esta mudança usa o banco PostgreSQL do Supabase. O login continua na API com JWT e bcrypt; não usa Supabase Auth. Não é necessário adicionar `supabase-js`, chave anon ou service_role ao frontend.
 

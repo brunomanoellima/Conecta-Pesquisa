@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram id="deployment-conecta" name="Deployment Diagram">
+    <mxGraphModel dx="1520" dy="930" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="930" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="path-1" value="" edge="1" parent="1" source="client" target="vercel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;strokeColor=#59616c;strokeWidth=1.8;exitX=1;exitY=0.34375;exitDx=0;exitDy=0;entryX=0;entryY=0.569811320754717;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="435" />
+              <mxPoint x="440" y="281" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="path-2" value="" edge="1" parent="1" source="client" target="render" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;strokeColor=#59616c;strokeWidth=1.8;exitX=1;exitY=0.765625;exitDx=0;exitDy=0;entryX=0;entryY=0.6272727272727273;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="570" />
+              <mxPoint x="440" y="727" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="path-3" value="" edge="1" parent="1" source="render" target="supabase" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=none;strokeColor=#59616c;strokeWidth=1.8;exitX=1;exitY=0.6272727272727273;exitDx=0;exitDy=0;entryX=0;entryY=0.6272727272727273;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="element-4" value="Deployment Diagram" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=32;fontColor=#111111;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="48" y="20.36" width="500" height="43.2" as="geometry" />
+        </mxCell>
+        <mxCell id="element-5" value="Conecta Pesquisa" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=21;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="48" y="62.58" width="500" height="28.35" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="" style="shape=cube;size=20;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="60" y="325" width="320" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="element-7" value="«device»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="75" y="356.72" width="280" height="18.900000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-8" value="Computador do usuário" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=19;fontColor=#3d4652;fontStyle=5;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="75" y="376.62" width="280" height="25.650000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-9" value="Docente ou discente" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="75" y="406.7" width="280" height="20.25" as="geometry" />
+        </mxCell>
+        <mxCell id="element-10" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="82" y="442" width="256" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="element-11" value="«executionEnvironment»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=13;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="85.0" y="451.74" width="250" height="17.55" as="geometry" />
+        </mxCell>
+        <mxCell id="element-12" value="Navegador Web" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="85.0" y="470.64" width="250" height="24.3" as="geometry" />
+        </mxCell>
+        <mxCell id="element-13" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="98" y="506" width="224" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="element-14" value="«artifact»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=13;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="100.0" y="516.74" width="220" height="17.55" as="geometry" />
+        </mxCell>
+        <mxCell id="element-15" value="Aplicação React (SPA)" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="100.0" y="538.66" width="220" height="22.950000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="element-16" value="Interface do Conecta Pesquisa" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=13;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="100.0" y="566.74" width="220" height="17.55" as="geometry" />
+        </mxCell>
+        <mxCell id="vercel" value="" style="shape=cube;size=20;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="580" y="130" width="320" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="element-18" value="«web server»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="595" y="161.72" width="280" height="18.900000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-19" value="Vercel" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=19;fontColor=#3d4652;fontStyle=5;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="595" y="181.62" width="280" height="25.650000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-20" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="603" y="225" width="254" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="element-21" value="«artifact»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=13;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="605.0" y="236.74" width="250" height="17.55" as="geometry" />
+        </mxCell>
+        <mxCell id="element-22" value="Frontend React + Vite" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="605.0" y="261.64" width="250" height="24.3" as="geometry" />
+        </mxCell>
+        <mxCell id="element-23" value="Build estático" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=16;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="605.0" y="292.68" width="250" height="21.6" as="geometry" />
+        </mxCell>
+        <mxCell id="element-24" value="HTML · CSS · JavaScript" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="605.0" y="322.7" width="250" height="20.25" as="geometry" />
+        </mxCell>
+        <mxCell id="render" value="" style="shape=cube;size=20;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="580" y="520" width="320" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="element-26" value="«application server»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="595" y="551.72" width="280" height="18.900000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-27" value="Render" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=19;fontColor=#3d4652;fontStyle=5;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="595" y="571.62" width="280" height="25.650000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-28" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="603" y="611" width="254" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="element-29" value="«executionEnvironment»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=13;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="605.0" y="622.74" width="250" height="17.55" as="geometry" />
+        </mxCell>
+        <mxCell id="element-30" value="Node.js" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="605.0" y="641.64" width="250" height="24.3" as="geometry" />
+        </mxCell>
+        <mxCell id="element-31" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="618" y="677" width="224" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="element-32" value="«artifact»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=13;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="620.0" y="687.74" width="220" height="17.55" as="geometry" />
+        </mxCell>
+        <mxCell id="element-33" value="API REST · Express" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="620.0" y="709.64" width="220" height="24.3" as="geometry" />
+        </mxCell>
+        <mxCell id="element-34" value="JWT / bcrypt" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="620.0" y="738.7" width="220" height="20.25" as="geometry" />
+        </mxCell>
+        <mxCell id="element-35" value="Sequelize + driver pg" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="620.0" y="764.7" width="220" height="20.25" as="geometry" />
+        </mxCell>
+        <mxCell id="supabase" value="" style="shape=cube;size=20;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="520" width="340" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="element-37" value="«database server»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="551.72" width="300" height="18.900000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-38" value="Supabase" style="text;html=0;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=19;fontColor=#3d4652;fontStyle=5;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1135" y="571.62" width="300" height="25.650000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-39" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="1143" y="611" width="274" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="element-40" value="«connection pool»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=13;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1145.0" y="619.74" width="270" height="17.55" as="geometry" />
+        </mxCell>
+        <mxCell id="element-41" value="Session pooler" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1145.0" y="638.66" width="270" height="22.950000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="inner-path-42" edge="1" parent="1" style="endArrow=block;endFill=1;strokeColor=#59616c;strokeWidth=1.25;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1280" y="671" as="sourcePoint" />
+            <mxPoint x="1280" y="695" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="element-43" value="" style="rounded=1;arcSize=5;whiteSpace=wrap;html=0;fillColor=#ffffff;strokeColor=#828a94;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="1143" y="698" width="274" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="element-44" value="«executionEnvironment»" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=13;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1145.0" y="708.74" width="270" height="17.55" as="geometry" />
+        </mxCell>
+        <mxCell id="element-45" value="PostgreSQL" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=19;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1145.0" y="730.62" width="270" height="25.650000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-46" value="schema: conecta" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=16;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1145.0" y="765.68" width="270" height="21.6" as="geometry" />
+        </mxCell>
+        <mxCell id="element-47" value="HTTPS :443" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="435.0" y="218.66" width="150" height="22.950000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="element-48" value="Arquivos da SPA" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="435.0" y="243.72" width="150" height="18.900000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-49" value="HTTPS :443" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="435.0" y="665.66" width="150" height="22.950000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="element-50" value="REST /api + JWT" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="435.0" y="690.72" width="150" height="18.900000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="element-51" value="PostgreSQL :5432" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="905.0" y="661.66" width="210" height="22.950000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="element-52" value="SSL/TLS + CA" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#3d4652;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="905.0" y="688.7" width="210" height="20.25" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

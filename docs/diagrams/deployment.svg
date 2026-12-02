@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="930" viewBox="0 0 1520 930" role="img" aria-labelledby="title desc">
+<title id="title">Deployment Diagram — Conecta Pesquisa</title>
+<desc id="desc">Diagrama UML de implantação: o navegador do docente ou discente carrega a aplicação React da Vercel por HTTPS e chama a API Express no Render por HTTPS e JWT. A API acessa o PostgreSQL hospedado no Supabase pelo Session pooler, porta 5432, com SSL/TLS e certificado CA validado.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#59616c"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<polyline points="380,435 440,435 440,281 580,281" fill="none" stroke="#59616c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="380,570 440,570 440,727 580,727" fill="none" stroke="#59616c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="900,727 1120,727" fill="none" stroke="#59616c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="53" font-size="32" text-anchor="start" fill="#111111" font-weight="700">Deployment Diagram</text>
+<text x="48" y="84" font-size="21" text-anchor="start" fill="#3d4652">Conecta Pesquisa</text>
+<polygon points="60,345 80,325 380,325 360,345" fill="#e8e8e8" stroke="#828a94" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="360,345 380,325 380,625 360,645" fill="#cecece" stroke="#828a94" stroke-width="1.25" stroke-linejoin="round"/>
+<rect x="60" y="345" width="300" height="300" rx="2" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="75" y="371" font-size="14" text-anchor="start" fill="#3d4652">«device»</text>
+<text x="75" y="396" font-size="19" text-anchor="start" fill="#3d4652" font-weight="700" text-decoration="underline">Computador do usuário</text>
+<text x="75" y="422" font-size="15" text-anchor="start" fill="#3d4652">Docente ou discente</text>
+<rect x="82" y="442" width="256" height="180" rx="3" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="210" y="465" font-size="13" text-anchor="middle" fill="#3d4652">«executionEnvironment»</text>
+<text x="210" y="489" font-size="18" text-anchor="middle" fill="#3d4652">Navegador Web</text>
+<rect x="98" y="506" width="224" height="95" rx="3" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="210" y="530" font-size="13" text-anchor="middle" fill="#3d4652">«artifact»</text>
+<text x="210" y="556" font-size="17" text-anchor="middle" fill="#3d4652">Aplicação React (SPA)</text>
+<text x="210" y="580" font-size="13" text-anchor="middle" fill="#3d4652">Interface do Conecta Pesquisa</text>
+<polygon points="580,150 600,130 900,130 880,150" fill="#e8e8e8" stroke="#828a94" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="880,150 900,130 900,375 880,395" fill="#cecece" stroke="#828a94" stroke-width="1.25" stroke-linejoin="round"/>
+<rect x="580" y="150" width="300" height="245" rx="2" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="595" y="176" font-size="14" text-anchor="start" fill="#3d4652">«web server»</text>
+<text x="595" y="201" font-size="19" text-anchor="start" fill="#3d4652" font-weight="700" text-decoration="underline">Vercel</text>
+<rect x="603" y="225" width="254" height="140" rx="3" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="730" y="250" font-size="13" text-anchor="middle" fill="#3d4652">«artifact»</text>
+<text x="730" y="280" font-size="18" text-anchor="middle" fill="#3d4652">Frontend React + Vite</text>
+<text x="730" y="309" font-size="16" text-anchor="middle" fill="#3d4652">Build estático</text>
+<text x="730" y="338" font-size="15" text-anchor="middle" fill="#3d4652">HTML · CSS · JavaScript</text>
+<polygon points="580,540 600,520 900,520 880,540" fill="#e8e8e8" stroke="#828a94" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="880,540 900,520 900,830 880,850" fill="#cecece" stroke="#828a94" stroke-width="1.25" stroke-linejoin="round"/>
+<rect x="580" y="540" width="300" height="310" rx="2" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="595" y="566" font-size="14" text-anchor="start" fill="#3d4652">«application server»</text>
+<text x="595" y="591" font-size="19" text-anchor="start" fill="#3d4652" font-weight="700" text-decoration="underline">Render</text>
+<rect x="603" y="611" width="254" height="214" rx="3" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="730" y="636" font-size="13" text-anchor="middle" fill="#3d4652">«executionEnvironment»</text>
+<text x="730" y="660" font-size="18" text-anchor="middle" fill="#3d4652">Node.js</text>
+<rect x="618" y="677" width="224" height="128" rx="3" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="730" y="701" font-size="13" text-anchor="middle" fill="#3d4652">«artifact»</text>
+<text x="730" y="728" font-size="18" text-anchor="middle" fill="#3d4652">API REST · Express</text>
+<text x="730" y="754" font-size="15" text-anchor="middle" fill="#3d4652">JWT / bcrypt</text>
+<text x="730" y="780" font-size="15" text-anchor="middle" fill="#3d4652">Sequelize + driver pg</text>
+<polygon points="1120,540 1140,520 1460,520 1440,540" fill="#e8e8e8" stroke="#828a94" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="1440,540 1460,520 1460,830 1440,850" fill="#cecece" stroke="#828a94" stroke-width="1.25" stroke-linejoin="round"/>
+<rect x="1120" y="540" width="320" height="310" rx="2" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="1135" y="566" font-size="14" text-anchor="start" fill="#3d4652">«database server»</text>
+<text x="1135" y="591" font-size="19" text-anchor="start" fill="#3d4652" font-weight="700" text-decoration="underline">Supabase</text>
+<rect x="1143" y="611" width="274" height="60" rx="3" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="1280" y="633" font-size="13" text-anchor="middle" fill="#3d4652">«connection pool»</text>
+<text x="1280" y="656" font-size="17" text-anchor="middle" fill="#3d4652">Session pooler</text>
+<path d="M1280,671 V695" fill="none" stroke="#59616c" stroke-width="1.25" marker-end="url(#arrow)"/>
+<rect x="1143" y="698" width="274" height="128" rx="3" fill="#ffffff" stroke="#828a94" stroke-width="1.25"/>
+<text x="1280" y="722" font-size="13" text-anchor="middle" fill="#3d4652">«executionEnvironment»</text>
+<text x="1280" y="750" font-size="19" text-anchor="middle" fill="#3d4652">PostgreSQL</text>
+<text x="1280" y="782" font-size="16" text-anchor="middle" fill="#3d4652">schema: conecta</text>
+<text x="510" y="236" font-size="17" text-anchor="middle" fill="#3d4652">HTTPS :443</text>
+<text x="510" y="258" font-size="14" text-anchor="middle" fill="#3d4652">Arquivos da SPA</text>
+<text x="510" y="683" font-size="17" text-anchor="middle" fill="#3d4652">HTTPS :443</text>
+<text x="510" y="705" font-size="14" text-anchor="middle" fill="#3d4652">REST /api + JWT</text>
+<text x="1010" y="679" font-size="17" text-anchor="middle" fill="#3d4652">PostgreSQL :5432</text>
+<text x="1010" y="704" font-size="15" text-anchor="middle" fill="#3d4652">SSL/TLS + CA</text>
+</g></svg>

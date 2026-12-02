@@ -265,12 +265,9 @@ Projetos com status ACEITA aparecem em uma aba exclusiva "Meus Murais" ou "Proje
 
 ### Implantação atual
 
-```mermaid
-flowchart LR
-  U[Navegador] --> F[React e Vite na Vercel]
-  F -->|HTTPS e JWT| A[API Express e Sequelize no Render]
-  A -->|PostgreSQL com SSL e CA validada| P[PostgreSQL hospedado no Supabase]
-```
+![Diagrama de implantação UML do Conecta Pesquisa](docs/diagrams/deployment.svg)
+
+[Baixar PNG](docs/diagrams/deployment.png) · [Editar no diagrams.net](docs/diagrams/deployment.drawio)
 
 
 ### Sequencia.jpeg

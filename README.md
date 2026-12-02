@@ -158,14 +158,11 @@ Projetos aprovados aparecem nesta seção.
 
 ## 🖥️ Deployment
 
-```mermaid
-flowchart LR
-  U[Navegador] --> F[React e Vite na Vercel]
-  F -->|HTTPS e JWT| A[API Express e Sequelize no Render]
-  A -->|PostgreSQL com SSL e CA validada| P[PostgreSQL hospedado no Supabase]
-```
+![Diagrama de implantação UML do Conecta Pesquisa](docs/diagrams/deployment.svg)
 
-O banco é PostgreSQL e fica no Supabase; o frontend na Vercel chama a API hospedada no Render. Consulte o [guia de implantação](DEPLOY_SUPABASE.md) para a configuração completa.
+[Baixar PNG](docs/diagrams/deployment.png) · [Editar no diagrams.net](docs/diagrams/deployment.drawio)
+
+O navegador carrega o frontend da Vercel e chama a API hospedada no Render. Somente a API acessa o PostgreSQL no Supabase. Consulte o [guia de implantação](DEPLOY_SUPABASE.md) para a configuração completa.
 
 ## 🔄 Sequência
 ![Sequência](https://drive.google.com/uc?export=view&id=1cEvlkQ2jYkXEr-oDVb7COeLuBhZnATYB)
