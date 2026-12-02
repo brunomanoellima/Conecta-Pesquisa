@@ -11,4 +11,8 @@ Copie `.env.example` para `.env.local` e configure `VITE_API_URL` com a URL da A
 
 Na Vercel, selecione a raiz `frontend`, preset Vite, build `npm run build` e saída `dist`. Configure `VITE_API_URL` e faça um novo deploy depois de alterá-la. O arquivo `vercel.json` permite abrir as rotas da SPA diretamente.
 
-A senha PostgreSQL, `DATABASE_URL`, `JWT_SECRET` e chaves privilegiadas do Supabase pertencem somente ao backend. Consulte o [guia de deploy](../DEPLOY_SUPABASE.md).
+O banco de dados da aplicação é **PostgreSQL, hospedado no Supabase**. O frontend na Vercel se comunica com a API Express no Render; é a API que acessa o banco.
+
+Nesta implantação, `VITE_API_URL` aponta para `https://conecta-pesquisa-1.onrender.com/api`.
+
+A senha PostgreSQL, `DATABASE_URL`, `DB_SSL_CA`, `JWT_SECRET` e chaves privilegiadas do Supabase pertencem somente ao backend. Consulte o [guia de deploy](../DEPLOY_SUPABASE.md).

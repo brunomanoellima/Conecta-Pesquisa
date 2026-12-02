@@ -1,5 +1,11 @@
 # Conecta Pesquisa
 
+## Tecnologia e implantação atuais
+
+O banco de dados foi alterado de **MySQL para PostgreSQL**, hospedado no **Supabase**, em 2 de dezembro de 2026. O frontend React/Vite está na Vercel; a API Node.js/Express, com Sequelize e driver `pg`, está no Render. A conexão com o PostgreSQL usa SSL com validação por certificado CA.
+
+PostgreSQL identifica o banco de dados utilizado. Supabase identifica o serviço de hospedagem desse banco. A configuração completa está no [guia de implantação](DEPLOY_SUPABASE.md).
+
 ## 1) Contexto
 
 Plataforma web para conectar estudantes e docentes de diferentes cursos em projetos de pesquisa, extensão e inovação, formando equipes interdisciplinares com base em interesses e objetivos comuns.
@@ -257,8 +263,15 @@ Projetos com status ACEITA aparecem em uma aba exclusiva "Meus Murais" ou "Proje
 ### CasosDeuso.jpeg
 ![Casos de Uso](https://drive.google.com/uc?export=view&id=10tHVvIChhB3Eh-NRKNHoiVS0_-ylHpfb)
 
-### Deployment.jpeg
-![Deployment](https://drive.google.com/uc?export=view&id=1_0fqJt2d5U0uLflZyKU7ZjeFxN0musB-)
+### Implantação atual
+
+```mermaid
+flowchart LR
+  U[Navegador] --> F[React e Vite na Vercel]
+  F -->|HTTPS e JWT| A[API Express e Sequelize no Render]
+  A -->|PostgreSQL com SSL e CA validada| P[PostgreSQL hospedado no Supabase]
+```
+
 
 ### Sequencia.jpeg
 ![Sequência](https://drive.google.com/uc?export=view&id=1cEvlkQ2jYkXEr-oDVb7COeLuBhZnATYB)
@@ -276,8 +289,8 @@ Projetos com status ACEITA aparecem em uma aba exclusiva "Meus Murais" ou "Proje
 
 ## 7) Arquitetura e persistência atualizadas
 
-A persistência usa PostgreSQL gerenciado pelo Supabase, no schema privado `conecta`. A API Express mantém autenticação JWT/bcrypt, regras de negócio, transações de vagas e auditoria. O front React/Vite é publicado na Vercel e chama a API HTTPS pelo endereço `VITE_API_URL`.
+A persistência usa PostgreSQL hospedado no Supabase, substituindo o MySQL, no schema privado `conecta`. A API Express mantém autenticação JWT/bcrypt, regras de negócio, transações de vagas e auditoria. O front React/Vite é publicado na Vercel e chama a API HTTPS pelo endereço `VITE_API_URL`.
 
 As tabelas são criadas por migrações versionadas em `backend/migrations/`. As antigas procedures MySQL foram convertidas em funções SQL PostgreSQL; índices, views e exclusões lógicas são preservados. O acesso direto das chaves públicas do Supabase não é usado. A API é a responsável por autorizar docentes e discentes.
 
-Os diagramas externos da seção 6 antecedem esta migração. Para o diagrama de implantação atual, configuração e transferência opcional dos registros MySQL, consulte [DEPLOY_SUPABASE.md](DEPLOY_SUPABASE.md).
+O diagrama de implantação da seção 6 representa a arquitetura atual. Os demais diagramas externos antecedem a migração. Para conexão SSL, migrações versionadas, validação do deploy e importação separada dos registros MySQL, consulte [DEPLOY_SUPABASE.md](DEPLOY_SUPABASE.md).

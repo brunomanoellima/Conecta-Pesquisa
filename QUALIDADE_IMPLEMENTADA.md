@@ -52,26 +52,26 @@ Foram implementados índices para melhorar o desempenho das consultas mais usada
 - Posts do mural por projeto e data.
 - Auditoria por usuário e data.
 
-Arquivos alterados/criados:
+Arquivos da implementação PostgreSQL atual:
 
 - `backend/src/models.js`
-- `backend/src/databaseQuality.js`
-- `backend/sql/quality-improvements.sql`
-- `backend/Database.sql`
-- `backend/Schema-online.sql`
-- `backend/Schema-online-free.sql`
+- `backend/src/migrations.js`
+- `backend/migrations/001_initial.sql`
+- `backend/migrations/002_quality_objects.sql`
 
-## 5. Views e Stored Procedures
+Os scripts da implementação MySQL anterior ficam em `backend/sql/legacy-mysql/` como histórico. O módulo `backend/src/databaseQuality.js` encaminha chamadas antigas para o executor de migrações.
+
+## 5. Views e funções SQL no PostgreSQL
 
 Foram criadas as views:
 
 - `vw_open_projects`
 - `vw_application_summary`
 
-Foram criadas as stored procedures:
+As antigas stored procedures MySQL foram convertidas nas funções PostgreSQL:
 
-- `sp_count_applications_by_project`
-- `sp_list_open_projects`
+- `conecta.sp_count_applications_by_project(integer)`
+- `conecta.sp_list_open_projects()`
 
 Na versão atual, migrações PostgreSQL criam esses objetos antes do deploy e falhas interrompem a migração. As procedures MySQL foram convertidas em funções SQL no schema `conecta`. O servidor não altera o schema na inicialização.
 
@@ -132,13 +132,16 @@ npm test
 Os testes usam um SQLite em memória (`NODE_ENV=test`) e não acessam o banco de produção.
 
 
-## 9. Migração para Supabase / PostgreSQL
+## 9. Migração de MySQL para PostgreSQL hospedado no Supabase
 
-- Driver `pg` e conexão `DATABASE_URL`, com SSL e validação de certificado em conexões remotas.
+- Migração integrada à `main` em 2 de dezembro de 2026: PostgreSQL é o banco e Supabase é a hospedagem.
+- Driver `pg` e conexão `DATABASE_URL`, com SSL e certificado CA configurado em `DB_SSL_CA` no Render.
 - Schema privado `conecta`, RLS e migrações transacionais versionadas.
 - Índices, views e funções PostgreSQL; scripts anteriores arquivados em `backend/sql/legacy-mysql/`.
 - Restrições de candidatura e perfil únicos e integridade de vagas no banco.
 - CORS configurável, readiness em `/api/ready` e fallback de rotas na Vercel.
 - Importação opcional do MySQL para destino vazio, preservando IDs e hashes.
 - A suíte pode executar em SQLite e em PostgreSQL dedicado; CI valida ambos e o build do front.
+- Deploy da API no Render verificado como `Live`; `/api/ready` retornou HTTP 200 com `database: connected`. O frontend continua na Vercel.
+- A criação da estrutura e a ativação da conexão foram concluídas; a importação dos registros MySQL permanece uma etapa separada.
 - Guia de configuração em [DEPLOY_SUPABASE.md](DEPLOY_SUPABASE.md).

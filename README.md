@@ -4,7 +4,17 @@ Plataforma web para conectar estudantes e docentes de diferentes cursos em proje
 
 ## Instalação e publicação
 
-O banco atual é **PostgreSQL no Supabase**; o frontend React/Vite pode ser publicado na **Vercel**. A API Express/Sequelize continua em um serviço Node, como o Render. Login, perfis, projetos, candidaturas e murais continuam usando a API.
+O sistema foi migrado de **MySQL para PostgreSQL**, hospedado no **Supabase**, em **2 de dezembro de 2026**. PostgreSQL é o sistema gerenciador do banco de dados; Supabase é a plataforma que o hospeda.
+
+| Componente | Tecnologia | Hospedagem |
+| --- | --- | --- |
+| Frontend | React e Vite | Vercel |
+| Backend | Node.js, Express e Sequelize | Render |
+| Banco de dados | PostgreSQL, com o driver `pg` | Supabase |
+
+A API acessa o schema privado `conecta` por uma conexão SSL com certificado CA validado. Login, perfis, projetos, candidaturas e murais continuam usando a API Express. A autenticação permanece com JWT e bcrypt.
+
+O frontend está publicado em [conecta-pesquisa.vercel.app](https://conecta-pesquisa.vercel.app). A API verifica a disponibilidade do PostgreSQL em [`/api/ready`](https://conecta-pesquisa-1.onrender.com/api/ready).
 
 Consulte [DEPLOY_SUPABASE.md](DEPLOY_SUPABASE.md) para variáveis de ambiente, migrações, importação dos dados MySQL, testes e configuração das hospedagens. Os scripts MySQL antigos ficam em `backend/sql/legacy-mysql/` apenas como histórico.
 
@@ -148,8 +158,14 @@ Projetos aprovados aparecem nesta seção.
 
 ## 🖥️ Deployment
 
-A arquitetura atual está em [Supabase + Vercel](DEPLOY_SUPABASE.md#arquitetura). O diagrama externo abaixo é uma referência histórica.
-![Deployment](https://drive.google.com/uc?export=view&id=1_0fqJt2d5U0uLflZyKU7ZjeFxN0musB-)
+```mermaid
+flowchart LR
+  U[Navegador] --> F[React e Vite na Vercel]
+  F -->|HTTPS e JWT| A[API Express e Sequelize no Render]
+  A -->|PostgreSQL com SSL e CA validada| P[PostgreSQL hospedado no Supabase]
+```
+
+O banco é PostgreSQL e fica no Supabase; o frontend na Vercel chama a API hospedada no Render. Consulte o [guia de implantação](DEPLOY_SUPABASE.md) para a configuração completa.
 
 ## 🔄 Sequência
 ![Sequência](https://drive.google.com/uc?export=view&id=1cEvlkQ2jYkXEr-oDVb7COeLuBhZnATYB)

@@ -1,14 +1,16 @@
-# Supabase + Vercel
+# PostgreSQL no Supabase, API no Render e frontend na Vercel
 
 ## Arquitetura
 
-O frontend React/Vite fica na Vercel. A API Express continua em um serviço Node persistente (por exemplo, o Render já usado pelo projeto). O Sequelize acessa o PostgreSQL do Supabase por SSL. A conexão fica somente no backend.
+Desde 2 de dezembro de 2026, o banco de dados da aplicação é **PostgreSQL**, substituindo o MySQL. O PostgreSQL é hospedado no **Supabase**. O frontend React/Vite está na **Vercel**, e a API Express/Sequelize está no **Render**.
+
+A API usa o driver `pg` para acessar o schema privado `conecta` por SSL, validando a cadeia de certificados com a CA fornecida pelo Supabase. A URI e as credenciais do banco ficam somente no backend.
 
 ```mermaid
 flowchart LR
   A[Navegador] --> B[React na Vercel]
   B -->|HTTPS e JWT| C[API Express no Render]
-  C -->|PostgreSQL com SSL| D[Supabase: schema conecta]
+  C -->|PostgreSQL com SSL| D[PostgreSQL no Supabase: schema conecta]
 ```
 
 Esta mudança usa o banco PostgreSQL do Supabase. O login continua na API com JWT e bcrypt; não usa Supabase Auth. Não é necessário adicionar `supabase-js`, chave anon ou service_role ao frontend.
@@ -28,7 +30,7 @@ Requer Node.js 22 ou superior. Em `backend`, copie `.env.example` para `.env` e 
 | --- | --- |
 | `DATABASE_URL` | URI do Session pooler do Supabase |
 | `DB_SSL` | `true` em produção; certificados são validados |
-| `DB_SSL_CA` | Opcional: certificado CA fornecido pelo Supabase, se exigido pela cadeia de certificados do ambiente |
+| `DB_SSL_CA` | Certificado CA do Supabase; configurado no Render para validar a cadeia SSL do pooler usado nesta implantação |
 | `JWT_SECRET` | Segredo longo e aleatório da API; preserve o atual se quiser manter tokens existentes válidos |
 | `CORS_ORIGINS` | Origens exatas separadas por vírgulas, por exemplo `https://conecta-pesquisa.vercel.app,http://localhost:5173` |
 | `PORT` | `3000` localmente; em hospedagem, use a porta fornecida pelo serviço |
@@ -48,6 +50,12 @@ Não adicione `conecta` aos schemas expostos da Data API. O acesso público ao s
 
 No Table Editor, selecione o schema `conecta` para ver as tabelas.
 
+### Certificado SSL usado no Render
+
+No painel do Supabase, abra **Database → Settings → SSL configuration → Download certificate**. Copie o conteúdo completo do certificado, incluindo `-----BEGIN CERTIFICATE-----` e `-----END CERTIFICATE-----`, para `DB_SSL_CA` no Render. O valor pode conter quebras de linha reais ou sequências literais `\n`, que o backend converte para quebras de linha.
+
+Depois de salvar, confirme que `DB_SSL_CA` contém o certificado completo. No deploy desta aplicação, a falta dessa CA causava `self-signed certificate in certificate chain`; a configuração da CA resolveu a falha mantendo a validação SSL ativa.
+
 ## 3. Importar dados existentes do MySQL, se houver
 
 Criar as tabelas não transfere registros. Antes do corte, faça backup do MySQL e pause escritas da API antiga. A importação requer um destino novo, com as migrações aplicadas e as seis tabelas da aplicação vazias.
@@ -65,13 +73,13 @@ Este importador carrega os registros em memória e é destinado ao volume de um 
 
 ## 4. Publicar a API no Render
 
-No serviço existente, selecione a branch com esta migração e configure:
+A migração já está integrada à branch `main`. No serviço do Render, use essa branch e configure:
 
 - **Root Directory:** `backend`
 - **Build Command:** `npm ci --omit=dev && npm run db:migrate`
 - **Start Command:** `npm start`
 - **Health Check Path:** `/api/ready`
-- **Environment:** `NODE_ENV=production`, `DATABASE_URL`, `DB_SSL=true`, `JWT_SECRET` e `CORS_ORIGINS`.
+- **Environment:** `NODE_ENV=production`, `DATABASE_URL`, `DB_SSL=true`, `DB_SSL_CA`, `JWT_SECRET` e `CORS_ORIGINS`.
 
 Para importar dados, execute a importação localmente antes de trocar a API antiga para o novo banco. `/api/health` verifica o processo; `/api/ready` retorna 200 somente se a tabela de usuários também estiver acessível.
 
@@ -81,7 +89,7 @@ Para importar dados, execute a importação localmente antes de trocar a API ant
 - **Framework Preset:** Vite
 - **Build Command:** `npm run build`
 - **Output Directory:** `dist`
-- **Environment Variable:** `VITE_API_URL=https://URL-REAL-DA-API/api`
+- **Environment Variable:** `VITE_API_URL=https://conecta-pesquisa-1.onrender.com/api` nesta implantação; em outro ambiente, substitua pela URL da API correspondente.
 
 Configure `VITE_API_URL` nos ambientes desejados (Production e, se usado, Preview). Ela é incorporada ao build: faça um novo deploy depois de alterá-la. Adicione a origem exata do preview em `CORS_ORIGINS` quando precisar testá-lo.
 
@@ -103,6 +111,20 @@ npm run build
 ```
 
 Após o deploy, confira `/api/ready`, login de docente e discente, criação de projeto, candidatura, aceite e mural. Para retornar ao sistema anterior, mantenha backup e configuração MySQL, restaure a revisão anterior da API e aponte o front para ela. Escritas feitas no Supabase depois do corte precisam ser conciliadas antes desse retorno; as migrações não fazem sincronização entre os dois bancos.
+
+## Implantação verificada em 2 de dezembro de 2026
+
+| Item | Resultado verificado |
+| --- | --- |
+| API no Render | Deploy com status `Live` |
+| `/api/health` | HTTP 200 |
+| `/api/ready` | HTTP 200, com `database: connected` |
+| CORS da Vercel | Preflight HTTP 204 com a origem `https://conecta-pesquisa.vercel.app` liberada |
+| Rota protegida sem token | HTTP 401 |
+| Login com usuário inexistente | HTTP 401, sem criar registros |
+| Frontend na Vercel | Deploy aprovado e rota da SPA respondendo HTTP 200 |
+
+A estrutura PostgreSQL foi criada e a conexão está ativa. A importação de registros do banco MySQL anterior não foi executada nesta implantação; o procedimento da seção 3 é uma etapa separada.
 
 ## Referências
 
