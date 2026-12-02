@@ -272,3 +272,12 @@ Projetos com status ACEITA aparecem em uma aba exclusiva "Meus Murais" ou "Proje
 ### DER.jpeg
 ![Der](https://drive.google.com/uc?export=view&id=1aLPIR2lXOWH_TweyDZqaUTHYeLRdLEl5)
 
+
+
+## 7) Arquitetura e persistência atualizadas
+
+A persistência usa PostgreSQL gerenciado pelo Supabase, no schema privado `conecta`. A API Express mantém autenticação JWT/bcrypt, regras de negócio, transações de vagas e auditoria. O front React/Vite é publicado na Vercel e chama a API HTTPS pelo endereço `VITE_API_URL`.
+
+As tabelas são criadas por migrações versionadas em `backend/migrations/`. As antigas procedures MySQL foram convertidas em funções SQL PostgreSQL; índices, views e exclusões lógicas são preservados. O acesso direto das chaves públicas do Supabase não é usado. A API é a responsável por autorizar docentes e discentes.
+
+Os diagramas externos da seção 6 antecedem esta migração. Para o diagrama de implantação atual, configuração e transferência opcional dos registros MySQL, consulte [DEPLOY_SUPABASE.md](DEPLOY_SUPABASE.md).

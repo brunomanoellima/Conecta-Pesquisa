@@ -1,40 +1,10 @@
 import { Sequelize } from 'sequelize';
-import dotenv from 'dotenv';
-dotenv.config();
+import { databaseOptions } from './databaseConfig.js';
 
-const useSSL = process.env.DB_SSL === 'true';
+const config = databaseOptions(process.env);
+export const sequelize = new Sequelize(config.url, config.options);
 
-/*
-  Nos testes automatizados (NODE_ENV=test) é usado um SQLite em memória,
-  para que a suíte rode sem depender do MySQL de produção.
-*/
-export const sequelize = process.env.NODE_ENV === 'test'
-  ? new Sequelize('sqlite::memory:', { logging: false })
-  : new Sequelize(
-  process.env.DB_NAME,
-  process.env.DB_USER,
-  process.env.DB_PASS,
-  {
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT || 3306),
-    dialect: 'mysql',
-    logging: false,
-    dialectOptions: useSSL
-      ? {
-          ssl: {
-            require: true,
-            rejectUnauthorized: false,
-          },
-        }
-      : {},
-  }
-);
-
-/*
-  Executa uma transação. No MySQL as transações rodam em paralelo e a
-  atualização condicional de vagas garante a consistência. O SQLite dos testes
-  usa uma única conexão, então lá as transações entram numa fila.
-*/
+// PostgreSQL usa transações e bloqueios; SQLite em memória serializa transações.
 let filaSqlite = Promise.resolve();
 
 export const runTransaction = (fn) => {
