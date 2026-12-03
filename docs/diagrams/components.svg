@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1570" viewBox="0 0 1840 1570" role="img" aria-labelledby="title desc">
+<title id="title">Diagrama de Componentes — Conecta Pesquisa</title>
+<desc id="desc">Diagrama de Componentes — Conecta Pesquisa do projeto Conecta Pesquisa, baseado nas migrações PostgreSQL e no código da aplicação.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="open-arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M1,1 L9,5.5 L1,10" fill="none" stroke="#222222" stroke-width="1.3"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+<text x="65" y="55" text-anchor="start" font-size="33" font-weight="700">Diagrama de Componentes</text>
+<text x="65" y="90" text-anchor="start" font-size="21">Conecta Pesquisa — responsabilidades e interfaces da aplicação</text>
+<rect x="550" y="130" width="570" height="1275" fill="#ffffff" stroke="#222222" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="580" y="168" text-anchor="start" font-size="25" font-weight="700">API Express</text>
+<text x="580" y="195" text-anchor="start" font-size="17">app.js · módulos lógicos</text>
+<rect x="70" y="660" width="300" height="150" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="58" y="682" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="58" y="713" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="220.0" y="702" text-anchor="middle" font-size="21" font-weight="700">Interface Web (React)</text>
+<text x="220.0" y="733" text-anchor="middle" font-size="15.5">App.jsx + api.js (Axios)</text>
+<text x="220.0" y="757" text-anchor="middle" font-size="15.5">Login e dashboard</text>
+<rect x="1420" y="150" width="300" height="140" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="1408" y="172" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="1408" y="203" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="1570.0" y="192" text-anchor="middle" font-size="21" font-weight="700">Segurança</text>
+<text x="1570.0" y="223" text-anchor="middle" font-size="15.5">jsonwebtoken · bcryptjs</text>
+<text x="1570.0" y="247" text-anchor="middle" font-size="15.5">Tokens e papéis de usuário</text>
+<rect x="1420" y="460" width="300" height="140" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="1408" y="482" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="1408" y="513" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="1570.0" y="502" text-anchor="middle" font-size="21" font-weight="700">Regras de negócio</text>
+<text x="1570.0" y="533" text-anchor="middle" font-size="15.5">rules.js</text>
+<text x="1570.0" y="557" text-anchor="middle" font-size="15.5">Validações e transições</text>
+<rect x="1420" y="870" width="300" height="140" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="1408" y="892" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="1408" y="923" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="1570.0" y="912" text-anchor="middle" font-size="21" font-weight="700">Persistência</text>
+<text x="1570.0" y="943" text-anchor="middle" font-size="15.5">models.js · database.js</text>
+<text x="1570.0" y="967" text-anchor="middle" font-size="15.5">Sequelize + driver pg</text>
+<rect x="1420" y="1230" width="300" height="140" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="1408" y="1252" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="1408" y="1283" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="1570.0" y="1272" text-anchor="middle" font-size="21" font-weight="700">PostgreSQL</text>
+<text x="1570.0" y="1303" text-anchor="middle" font-size="15.5">Supabase</text>
+<text x="1570.0" y="1327" text-anchor="middle" font-size="15.5">schema conecta</text>
+<rect x="640" y="220" width="280" height="110" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="628" y="242" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="628" y="273" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="780.0" y="262" text-anchor="middle" font-size="21" font-weight="700">Autenticação</text>
+<text x="780.0" y="293" text-anchor="middle" font-size="15.5">/api/auth/login</text>
+<text x="780.0" y="317" text-anchor="middle" font-size="15.5">/api/auth/register</text>
+<rect x="640" y="420" width="280" height="110" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="628" y="442" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="628" y="473" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="780.0" y="462" text-anchor="middle" font-size="21" font-weight="700">Perfis</text>
+<text x="780.0" y="493" text-anchor="middle" font-size="15.5">/api/profile</text>
+<text x="780.0" y="517" text-anchor="middle" font-size="15.5">/api/users/search</text>
+<rect x="640" y="620" width="280" height="110" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="628" y="642" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="628" y="673" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="780.0" y="662" text-anchor="middle" font-size="21" font-weight="700">Projetos</text>
+<text x="780.0" y="693" text-anchor="middle" font-size="15.5">/api/projects</text>
+<rect x="640" y="820" width="280" height="110" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="628" y="842" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="628" y="873" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="780.0" y="862" text-anchor="middle" font-size="21" font-weight="700">Candidaturas</text>
+<text x="780.0" y="893" text-anchor="middle" font-size="15.5">/api/projects/:id/apply</text>
+<text x="780.0" y="917" text-anchor="middle" font-size="15.5">/api/applications</text>
+<rect x="640" y="1020" width="280" height="110" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="628" y="1042" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="628" y="1073" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="780.0" y="1062" text-anchor="middle" font-size="21" font-weight="700">Mural</text>
+<text x="780.0" y="1093" text-anchor="middle" font-size="15.5">/api/projects/:id/mural</text>
+<rect x="640" y="1220" width="280" height="110" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<rect x="628" y="1242" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="628" y="1273" width="25" height="15" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="780.0" y="1262" text-anchor="middle" font-size="21" font-weight="700">Auditoria</text>
+<text x="780.0" y="1293" text-anchor="middle" font-size="15.5">logAction() · uso interno</text>
+<polyline points="370,735 470,735" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="470,275 470,1075" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polyline points="470,275 628,275" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open-arrow)"/>
+<polyline points="470,475 628,475" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open-arrow)"/>
+<polyline points="470,675 628,675" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open-arrow)"/>
+<polyline points="470,875 628,875" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open-arrow)"/>
+<polyline points="470,1075 628,1075" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open-arrow)"/>
+<text x="365" y="558" text-anchor="middle" font-size="17">«use»</text>
+<text x="365" y="585" text-anchor="middle" font-size="17">HTTPS /api</text>
+<text x="365" y="612" text-anchor="middle" font-size="15">JWT após login</text>
+<polyline points="220,810 220,869" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="220" cy="880" r="11" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<text x="220" y="919" text-anchor="middle" font-size="18">Interface Web</text>
+<text x="220" y="945" text-anchor="middle" font-size="16">Docentes e discentes</text>
+<polyline points="1120,220 1250.0,220" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M1264.0,206 A14,14 0 0 0 1264.0,234" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="1264.0" cy="220" r="8" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<polyline points="1272.0,220 1408,220" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1264.0" y="197" text-anchor="middle" font-size="16">Autenticação / autorização</text>
+<polyline points="1120,530 1250.0,530" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M1264.0,516 A14,14 0 0 0 1264.0,544" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="1264.0" cy="530" r="8" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<polyline points="1272.0,530 1408,530" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1264.0" y="507" text-anchor="middle" font-size="16">Validação</text>
+<polyline points="1070,275 1070,1275" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<polyline points="920,275 966,275" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M980,261 A14,14 0 0 0 980,289" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="980" cy="275" r="8" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<polyline points="988,275 1070,275" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1000" y="252" text-anchor="middle" font-size="13">Acesso a dados</text>
+<polyline points="920,475 966,475" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M980,461 A14,14 0 0 0 980,489" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="980" cy="475" r="8" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<polyline points="988,475 1070,475" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1000" y="452" text-anchor="middle" font-size="13">Acesso a dados</text>
+<polyline points="920,675 966,675" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M980,661 A14,14 0 0 0 980,689" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="980" cy="675" r="8" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<polyline points="988,675 1070,675" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1000" y="652" text-anchor="middle" font-size="13">Acesso a dados</text>
+<polyline points="920,875 966,875" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M980,861 A14,14 0 0 0 980,889" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="980" cy="875" r="8" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<polyline points="988,875 1070,875" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1000" y="852" text-anchor="middle" font-size="13">Acesso a dados</text>
+<polyline points="920,1075 966,1075" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M980,1061 A14,14 0 0 0 980,1089" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="980" cy="1075" r="8" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<polyline points="988,1075 1070,1075" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1000" y="1052" text-anchor="middle" font-size="13">Acesso a dados</text>
+<polyline points="920,1275 966,1275" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M980,1261 A14,14 0 0 0 980,1289" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="980" cy="1275" r="8" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<polyline points="988,1275 1070,1275" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1000" y="1252" text-anchor="middle" font-size="13">Acesso a dados</text>
+<polyline points="1070,940 1408,940" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1250" y="916" text-anchor="middle" font-size="16">Modelos e transações</text>
+<polyline points="1570,1010 1570,1086" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M1556,1100 A14,14 0 0 1 1584,1100" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="1570" cy="1100" r="8" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<polyline points="1570,1108 1570,1230" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1600" y="1095" text-anchor="start" font-size="16">PostgreSQL :5432</text>
+<text x="1600" y="1120" text-anchor="start" font-size="15">SSL/TLS + CA</text>
+<polyline points="70,1475 175,1475" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#open-arrow)"/>
+<text x="195" y="1482" text-anchor="start" font-size="18">Dependência de uso</text>
+<polyline points="660,1475 716,1475" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M730,1461 A14,14 0 0 0 730,1489" fill="none" stroke="#222222" stroke-width="1.7"/>
+<circle cx="730" cy="1475" r="8" fill="#ffffff" stroke="#222222" stroke-width="1.7"/>
+<polyline points="738,1475 800,1475" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="820" y="1482" text-anchor="start" font-size="18">Interface requerida (encaixe) / fornecida (círculo)</text>
+<text x="65" y="1530" text-anchor="start" font-size="18">Visão lógica: rotas em app.js, regras em rules.js e persistência em models.js / database.js.</text>
+</g></svg>

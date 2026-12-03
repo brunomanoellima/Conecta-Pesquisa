@@ -276,11 +276,17 @@ Projetos com status ACEITA aparecem em uma aba exclusiva "Meus Murais" ou "Proje
 ### Fluxodeatividade.jpeg
 ![Fluxo de Atividade](https://drive.google.com/uc?export=view&id=1S-CRRCHF1bK9OsfAtJvZKEouOnDVBweX)
 
-### Componente.jpeg
-![Componente](https://drive.google.com/uc?export=view&id=1zmzR8DfziBgIQmea0hVGICBCn_N4Zs4U)
+### Diagrama de componentes
 
-### DER.jpeg
-![Der](https://drive.google.com/uc?export=view&id=1aLPIR2lXOWH_TweyDZqaUTHYeLRdLEl5)
+![Diagrama de componentes UML do Conecta Pesquisa](docs/diagrams/components.svg)
+
+[Baixar PNG](docs/diagrams/components.png) · [Editar no diagrams.net](docs/diagrams/components.drawio)
+
+### Diagrama Entidade-Relacionamento (DER)
+
+![Diagrama Entidade-Relacionamento do PostgreSQL do Conecta Pesquisa](docs/diagrams/der.svg)
+
+[Baixar PNG](docs/diagrams/der.png) · [Editar no diagrams.net](docs/diagrams/der.drawio)
 
 
 
@@ -290,4 +296,4 @@ A persistência usa PostgreSQL hospedado no Supabase, substituindo o MySQL, no s
 
 As tabelas são criadas por migrações versionadas em `backend/migrations/`. As antigas procedures MySQL foram convertidas em funções SQL PostgreSQL; índices, views e exclusões lógicas são preservados. O acesso direto das chaves públicas do Supabase não é usado. A API é a responsável por autorizar docentes e discentes.
 
-O diagrama de implantação da seção 6 representa a arquitetura atual. Os demais diagramas externos antecedem a migração. Para conexão SSL, migrações versionadas, validação do deploy e importação separada dos registros MySQL, consulte [DEPLOY_SUPABASE.md](DEPLOY_SUPABASE.md).
+Os diagramas locais de implantação, componentes e DER da seção 6 representam a implementação atual. Os demais diagramas externos antecedem a migração. Para conexão SSL, migrações versionadas, validação do deploy e importação separada dos registros MySQL, consulte [DEPLOY_SUPABASE.md](DEPLOY_SUPABASE.md).

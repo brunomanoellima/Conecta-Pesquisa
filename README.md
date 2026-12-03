@@ -171,7 +171,16 @@ O navegador carrega o frontend da Vercel e chama a API hospedada no Render. Some
 ![Fluxo de Atividade](https://drive.google.com/uc?export=view&id=1S-CRRCHF1bK9OsfAtJvZKEouOnDVBweX)
 
 ## 🧱 Componentes
-![Componente](https://drive.google.com/uc?export=view&id=1zmzR8DfziBgIQmea0hVGICBCn_N4Zs4U)
+
+![Diagrama de componentes UML do Conecta Pesquisa](docs/diagrams/components.svg)
+
+[Baixar PNG](docs/diagrams/components.png) · [Editar no diagrams.net](docs/diagrams/components.drawio)
+
+## 🗄️ Diagrama Entidade-Relacionamento (DER)
+
+![Diagrama Entidade-Relacionamento do PostgreSQL do Conecta Pesquisa](docs/diagrams/der.svg)
+
+[Baixar PNG](docs/diagrams/der.png) · [Editar no diagrams.net](docs/diagrams/der.drawio)
 
 ---
 
