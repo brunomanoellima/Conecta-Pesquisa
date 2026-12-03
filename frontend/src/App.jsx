@@ -9,6 +9,7 @@ import {
 } from 'react-icons/fa';
 import Slider from "react-slick"; 
 import api from './api';
+import LiquidCursorReveal from './components/LiquidCursorReveal';
 
 // --- COMPONENTE DE SEGURANÇA ---
 const PrivateRoute = ({ children }) => {
@@ -698,15 +699,8 @@ function Dashboard() {
       {/* HERO SECTION */}
       {tab === 'inicio' && (
         <>
-          <div 
-            className="pt-56 pb-24 px-4 md:px-12 relative overflow-hidden min-h-[680px] flex items-center bg-[#E2E8F0]"
-            style={{
-              backgroundImage: user.role === 'discente' ? "url('/imagens/fundo-aluno.png')" : "url('/imagens/fundo-professor.png')",
-              backgroundSize: 'cover',
-              backgroundPosition: 'center 20%', 
-              backgroundRepeat: 'no-repeat'
-            }}
-          >
+          <div className="pt-56 pb-24 px-4 md:px-12 relative overflow-hidden min-h-[680px] flex items-center bg-[#E2E8F0]">
+            <LiquidCursorReveal src={user.role === 'discente' ? '/imagens/fundo-aluno.png' : '/imagens/fundo-professor.png'} />
             <div className="absolute inset-0 bg-gradient-to-r from-[#F0F4F8] via-[#F0F4F8]/80 to-transparent z-0"></div>
             
             <div className="max-w-[1400px] mx-auto w-full relative z-10 grid md:grid-cols-2 gap-12 items-center">
