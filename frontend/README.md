@@ -16,3 +16,9 @@ O banco de dados da aplicação é **PostgreSQL, hospedado no Supabase**. O fron
 Nesta implantação, `VITE_API_URL` aponta para `https://conecta-pesquisa-1.onrender.com/api`.
 
 A senha PostgreSQL, `DATABASE_URL`, `DB_SSL_CA`, `JWT_SECRET` e chaves privilegiadas do Supabase pertencem somente ao backend. Consulte o [guia de deploy](../DEPLOY_SUPABASE.md).
+
+## Navegação e interação
+
+O logo retorna ao início do dashboard. O catálogo fica em **Explorar projetos**, com busca, filtros de área e status. **Meu espaço** reúne candidaturas e murais (aluno) ou candidaturas e gestão de equipes (professor). O perfil do aluno fica no menu da conta.
+
+Os destaques abrem o projeto escolhido diretamente. Os detalhes se expandem do card para uma janela de tela cheia, com retorno pelo botão **Voltar** ou pela tecla **Esc**. Botões e links crescem levemente ao passar o mouse. As animações respeitam a preferência do sistema por movimento reduzido.

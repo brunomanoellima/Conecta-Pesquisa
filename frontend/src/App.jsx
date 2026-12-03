@@ -7,9 +7,11 @@ import {
   FaBullhorn, FaPaperPlane, FaTrash, FaPlus, FaListUl, FaCheckCircle, FaEdit, FaBan, FaCheck,
   FaExclamationTriangle, FaQuestionCircle, FaInfoCircle, FaSpinner, FaEye, FaEyeSlash, FaFilter, FaArrowRight, FaEllipsisV, FaUser, FaChevronDown
 } from 'react-icons/fa';
-import Slider from "react-slick"; 
 import api from './api';
 import LiquidCursorReveal from './components/LiquidCursorReveal';
+import DashboardHeader from './components/DashboardHeader';
+import ProjectDialog from './components/ProjectDialog';
+import './dashboard.css';
 
 // --- COMPONENTE DE SEGURANÇA ---
 const PrivateRoute = ({ children }) => {
@@ -18,6 +20,10 @@ const PrivateRoute = ({ children }) => {
 };
 
 // --- UTILITÁRIOS ---
+const projectTypes = { PESQUISA: 'Pesquisa', EXTENSAO: 'Extensão', VOLUNTARIO: 'Voluntariado' };
+const applicationLabels = { PENDENTE: 'Em análise', ACEITA: 'Você está na equipe', RECUSADA: 'Não selecionada', NAO_AVALIADA_ENCERRADA: 'Seleção encerrada' };
+const normalizeSearch = (text) => (text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
 const checkExpired = (dateString) => {
   if (!dateString) return false;
   const deadline = new Date(dateString);
@@ -81,7 +87,7 @@ const StatusBadge = ({ status, expired }) => {
     'NAO_AVALIADA_ENCERRADA': 'bg-gray-100 text-gray-600 border border-gray-300'
   };
 
-  return <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest shadow-sm ${styles[status] || 'bg-gray-100'}`}>{status === 'ABERTO' ? 'EM ANÁLISE' : status}</span>;
+  return <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest shadow-sm ${styles[status] || 'bg-gray-100'}`}>{status === 'ABERTO' ? 'Inscrições abertas' : status === 'CONCLUIDO' ? 'Concluído' : status}</span>;
 };
 
 // --- MENSAGENS COM ÍCONES ---
@@ -177,25 +183,6 @@ function InputModal({ data, onCancel }) {
           </button>
         </div>
       </form>
-    </div>
-  );
-}
-
-// --- SETAS DO CARROSSEL ---
-function SampleNextArrow(props) {
-  const { onClick } = props;
-  return (
-    <div className="absolute top-1/2 -translate-y-1/2 right-8 z-20 cursor-pointer text-white opacity-60 hover:opacity-100 transition-all hover:scale-110 drop-shadow-lg bg-black/20 p-2 rounded-full backdrop-blur-sm" onClick={onClick} aria-label="Próximo">
-      <FaChevronRight className="text-4xl" />
-    </div>
-  );
-}
-
-function SamplePrevArrow(props) {
-  const { onClick } = props;
-  return (
-    <div className="absolute top-1/2 -translate-y-1/2 left-8 z-20 cursor-pointer text-white opacity-60 hover:opacity-100 transition-all hover:scale-110 drop-shadow-lg bg-black/20 p-2 rounded-full backdrop-blur-sm" onClick={onClick} aria-label="Anterior">
-      <FaChevronLeft className="text-4xl" />
     </div>
   );
 }
@@ -388,15 +375,14 @@ function Dashboard() {
 
   const [filterText, setFilterText] = useState('');
   const [filterStatus, setFilterStatus] = useState('ALL');
+  const [filterType, setFilterType] = useState('ALL');
 
   const [search, setSearch] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   
-  // MENU SUSPENSO (Dropdown)
-  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-
   // MODAIS STATE
   const [viewProj, setViewProj] = useState(null); 
+  const [projectOrigin, setProjectOrigin] = useState(null);
   const [projectModalData, setProjectModalData] = useState(null); 
   const [viewStudent, setViewStudent] = useState(null);
   
@@ -419,6 +405,23 @@ function Dashboard() {
   const notify = (type, title, message) => setFeedback({ type, title, message });
   const clearConfirm = () => setConfirmDialog(null);
   const clearInput = () => setInputDialog(null);
+
+  const goTo = (destination) => {
+    setTab(destination);
+    if (destination === 'projetos' || destination === 'inicio') {
+      setFilterText('');
+      setFilterStatus('ALL');
+      setFilterType('ALL');
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const openProject = (project, event) => {
+    const source = event?.currentTarget.closest('.project-card') || event?.currentTarget;
+    const rect = source?.getBoundingClientRect();
+    setProjectOrigin(rect ? { x: rect.x, y: rect.y, width: rect.width, height: rect.height } : null);
+    setViewProj(project);
+  };
 
   useEffect(() => { 
     if (!user) { localStorage.clear(); navigate('/'); } else { load(); }
@@ -604,13 +607,22 @@ function Dashboard() {
     const title = p.titulo || '';
     const type = p.tipo || '';
     const textTarget = filterText || '';
-    const matchText = title.toLowerCase().includes(textTarget.toLowerCase()) || type.toLowerCase().includes(textTarget.toLowerCase());
-    const matchStatus = filterStatus === 'ALL' || p.status === filterStatus;
-    return matchText && matchStatus;
+    const matchText = normalizeSearch(title).includes(normalizeSearch(textTarget)) || normalizeSearch(projectTypes[type] || type).includes(normalizeSearch(textTarget));
+    const matchStatus = filterStatus === 'ALL' || (filterStatus === 'ABERTO' ? p.status === 'ABERTO' && !checkExpired(p.prazo_inscricao) : p.status === filterStatus);
+    const matchType = filterType === 'ALL' || p.tipo === filterType;
+    return matchText && matchStatus && matchType;
   });
 
   const userName = user?.nome || 'Usuário';
   const firstName = userName.split(' ')[0];
+  const categories = [{ value: 'ALL', label: 'Todas as áreas' }, { value: 'PESQUISA', label: 'Pesquisa' }, { value: 'EXTENSAO', label: 'Extensão' }, { value: 'VOLUNTARIO', label: 'Voluntariado' }];
+  const pageInfo = {
+    projetos: { label: 'Catálogo de oportunidades', title: 'Encontre seu próximo projeto', description: 'Explore pesquisa, extensão e voluntariado. Escolha uma oportunidade e faça parte.' },
+    candidaturas: { label: 'Meu espaço / Candidaturas', title: user.role === 'docente' ? 'Candidaturas recebidas' : 'Minhas candidaturas', description: user.role === 'docente' ? 'Conheça os interessados e acompanhe a seleção para seus projetos.' : 'Acompanhe suas inscrições e as respostas dos professores em um só lugar.' },
+    murais: { label: 'Meu espaço / Comunicação', title: 'Murais das equipes', description: 'Avisos e novidades dos projetos dos quais você participa.' },
+    equipes: { label: 'Meu espaço / Gestão', title: 'Gestão de equipes', description: 'Encontre alunos, acompanhe os membros dos projetos e compartilhe avisos.' },
+    perfil: { label: 'Minha conta', title: 'Meu perfil', description: 'Apresente sua formação, suas habilidades e seus contatos aos professores.' },
+  };
 
   return (
     <div className="min-h-screen bg-[#F0F4F8] font-sans text-[#1c2b36] relative overflow-x-hidden">
@@ -618,83 +630,13 @@ function Dashboard() {
       <ConfirmModal data={confirmDialog} onCancel={clearConfirm} />
       <InputModal data={inputDialog} onCancel={clearInput} />
       
-      {/* HEADER TIPO NAVBAR */}
-      <header className="bg-transparent absolute top-0 w-full z-40 py-6 px-4 md:px-12">
-        <div className="max-w-[1400px] mx-auto flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <div className="text-[#1c2b36] text-3xl"><FaRocket /></div>
-            <div>
-              <h1 className="text-2xl font-extrabold text-[#1c2b36] tracking-tight">Conecta <span className="font-light">Pesquisa</span></h1>
-              <p className="text-[10px] text-gray-500 font-bold tracking-widest mt-0.5">Ciência. Pessoas. Impacto.</p>
-            </div>
-          </div>
-          
-          <nav className="hidden lg:flex items-center gap-8 font-bold text-sm text-[#243B53]">
-             <button onClick={() => setTab('inicio')} className={`hover:text-[#1c2b36] transition pb-1 ${tab === 'inicio' ? 'border-b-2 border-[#1c2b36]' : ''}`}>Início</button>
-             <button onClick={() => { setTab('projetos'); setFilterText(''); setFilterStatus('ALL'); }} className={`hover:text-[#1c2b36] transition pb-1 ${tab === 'projetos' && !filterText ? 'border-b-2 border-[#1c2b36]' : ''}`}>Projetos</button>
-             <button onClick={() => { setTab('projetos'); setFilterText('PESQUISA'); }} className="hover:text-[#1c2b36] transition pb-1">Pesquisa</button>
-             <button onClick={() => { setTab('projetos'); setFilterText('EXTENSAO'); }} className="hover:text-[#1c2b36] transition pb-1">Extensão</button>
-             <button onClick={() => { setTab('projetos'); setFilterText('VOLUNTARIO'); }} className="hover:text-[#1c2b36] transition pb-1">Voluntariado</button>
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <button onClick={() => setTab('projetos')} className="bg-white p-3 rounded-full text-gray-600 hover:bg-gray-100 transition shadow-sm hidden sm:block"><FaSearch/></button>
-            
-            {/* DROPDOWN DO USUÁRIO */}
-            <div 
-              className="relative" 
-              onMouseEnter={() => setIsUserMenuOpen(true)} 
-              onMouseLeave={() => setIsUserMenuOpen(false)}
-            >
-              <div 
-                className="flex items-center gap-3 bg-white px-5 py-2.5 rounded-full shadow-sm border border-gray-100 cursor-pointer group hover:shadow-md transition" 
-                onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-              >
-                <FaUserCircle className="text-2xl text-gray-400 group-hover:text-[#243B53] transition" />
-                <span className="text-sm font-bold text-[#1c2b36] hidden md:block">Olá, {user.role === 'docente' ? 'Professor(a)' : 'Aluno(a)'} {firstName}</span>
-                <FaChevronDown className="text-gray-400 text-xs ml-1 transition-transform" style={{ transform: isUserMenuOpen ? 'rotate(180deg)' : 'rotate(0deg)' }} />
-              </div>
-
-              {isUserMenuOpen && (
-                <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50 animate-fadeIn">
-                  <div className="p-4 border-b border-gray-100 bg-gray-50/50">
-                    <p className="text-xs text-gray-500 font-extrabold uppercase tracking-widest mb-1">Logado como</p>
-                    <p className="text-sm font-bold text-[#1c2b36] truncate">{user.email}</p>
-                  </div>
-                  
-                  <div className="p-2">
-                    {user.role === 'docente' ? (
-                      <>
-                        <button onClick={() => { handleEditOrCreate(null); setIsUserMenuOpen(false); }} className="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-[#1c2b36] hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition">
-                          <FaPlus className="opacity-70" /> Criar Projeto
-                        </button>
-                        <button onClick={() => { setTab('equipes'); setIsUserMenuOpen(false); }} className="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-[#1c2b36] hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition">
-                          <FaClipboardList className="opacity-70" /> Gerenciar Projetos
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <button onClick={() => { setTab('perfil'); setIsUserMenuOpen(false); }} className="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-[#1c2b36] hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition">
-                          <FaUser className="opacity-70" /> Meu Perfil
-                        </button>
-                        <button onClick={() => { setTab('candidaturas'); setIsUserMenuOpen(false); }} className="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-[#1c2b36] hover:bg-blue-50 hover:text-blue-700 flex items-center gap-3 transition">
-                          <FaClipboardList className="opacity-70" /> Minhas Inscrições
-                        </button>
-                      </>
-                    )}
-                  </div>
-                  
-                  <div className="p-2 border-t border-gray-100">
-                    <button onClick={() => { localStorage.clear(); navigate('/'); }} className="w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-red-600 hover:bg-red-50 flex items-center gap-3 transition">
-                      <FaPowerOff className="opacity-70" /> Sair da Conta
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </header>
+      <DashboardHeader
+        user={user}
+        page={tab}
+        onNavigate={goTo}
+        onCreate={() => handleEditOrCreate(null)}
+        onSignOut={() => { localStorage.clear(); navigate('/'); }}
+      />
 
       {/* HERO SECTION */}
       {tab === 'inicio' && (
@@ -728,11 +670,11 @@ function Dashboard() {
 
                 <div className="pt-4 flex flex-wrap gap-4">
                   {user.role === 'discente' ? (
-                    <button onClick={() => setTab('projetos')} className="bg-[#1c2b36] text-white px-8 py-4 rounded-full font-bold shadow-xl hover:bg-gray-900 transition flex items-center gap-3">
+                    <button onClick={() => goTo('projetos')} className="bg-[#1c2b36] text-white px-8 py-4 rounded-full font-bold shadow-xl hover:bg-gray-900 transition flex items-center gap-3">
                       Explorar Projetos <FaArrowRight/>
                     </button>
                   ) : (
-                    <button onClick={() => setTab('equipes')} className="bg-white text-[#1c2b36] border-2 border-gray-200 px-8 py-4 rounded-full font-bold hover:bg-gray-50 transition flex items-center gap-3">
+                    <button onClick={() => goTo('equipes')} className="bg-white text-[#1c2b36] border-2 border-gray-200 px-8 py-4 rounded-full font-bold hover:bg-gray-50 transition flex items-center gap-3">
                       Gerenciar Projetos <FaClipboardList/>
                     </button>
                   )}
@@ -743,12 +685,13 @@ function Dashboard() {
 
           {/* SESSÃO DE DESTAQUES (Cards Horizontais na Home) */}
           <div className="max-w-[1400px] mx-auto px-4 md:px-12 py-16">
-            <div className="flex items-center gap-3 mb-8">
+            <div className="flex flex-wrap items-center gap-3 mb-8">
               <div className="p-2 bg-blue-100 text-blue-600 rounded-full"><FaUserCircle className="text-xl"/></div> 
               <h3 className="text-2xl font-extrabold text-[#1c2b36]">
                 {user.role === 'discente' ? 'Projetos em Destaque' : 'Meus Projetos em Destaque'}
               </h3>
               {user.role === 'docente' && <p className="text-sm text-gray-500 ml-2 hidden md:block font-medium">Acompanhe e gerencie seus principais projetos em andamento.</p>}
+              <button onClick={() => goTo('projetos')} className="ml-auto text-sm font-bold text-blue-600 flex items-center gap-2 py-2">Ver todos os projetos <FaArrowRight /></button>
             </div>
 
             {isLoading ? <LoadingSpinner message="Carregando destaques..." /> : (
@@ -758,18 +701,19 @@ function Dashboard() {
                   return (
                     <div 
                       key={p.id} 
-                      onClick={() => setTab('projetos')} 
-                      className="min-w-[320px] max-w-[320px] bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100 flex flex-col snap-start hover:shadow-xl transition-all duration-300 relative group cursor-pointer hover:border-[#1c2b36]"
+                      onClick={(event) => openProject(p, event)}
+                      onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProject(p, event); } }}
+                      role="button" tabIndex={0} aria-label={`Ver detalhes de ${p.titulo}`}
+                      className="project-card interactive-card min-w-[320px] max-w-[320px] bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100 flex flex-col snap-start hover:shadow-xl transition-all duration-300 relative group cursor-pointer hover:border-[#1c2b36]"
                     >
                       <div className="flex justify-between items-start mb-4">
                         <div className="flex gap-2">
-                          <span className="text-[10px] font-extrabold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg uppercase tracking-widest">{p.tipo || 'PESQUISA'}</span>
-                          <span className={`text-[10px] font-extrabold px-3 py-1.5 rounded-lg uppercase tracking-widest ${p.status === 'ABERTO' ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700'}`}>{p.status === 'ABERTO' ? 'EM ANÁLISE' : 'EM ANDAMENTO'}</span>
+                          <span className="text-[10px] font-extrabold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg uppercase tracking-widest">{projectTypes[p.tipo] || 'Pesquisa'}</span>
+                          <span className={`text-[10px] font-extrabold px-3 py-1.5 rounded-lg uppercase tracking-widest ${p.status === 'ABERTO' ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700'}`}>{p.status === 'ABERTO' ? (expired ? 'Encerrado' : 'Inscrições abertas') : 'Concluído'}</span>
                         </div>
                       </div>
                       
-                      <h3 className="font-extrabold text-4xl text-[#1c2b36] mb-3">{(p.id * 13).toString().padStart(3, '0')}</h3>
-                      <p className="font-bold text-sm text-gray-800 mb-6 line-clamp-2 h-10 leading-tight group-hover:text-blue-600 transition">{p.titulo}</p>
+                      <h3 className="font-extrabold text-xl text-[#1c2b36] mb-5 line-clamp-3 min-h-[84px] leading-snug group-hover:text-blue-600 transition">{p.titulo}</h3>
                       
                       <div className="flex flex-col gap-3 text-xs text-gray-500 mb-6 font-medium border-t border-gray-100 pt-5">
                         <span className="flex items-center gap-3"><FaUserGraduate className="text-lg opacity-50"/> {p.docente?.nome?.split(' ')[0] || firstName}</span>
@@ -785,7 +729,7 @@ function Dashboard() {
                       )}
                       
                       <div className="mt-auto pt-4 flex items-center justify-between text-gray-400 group-hover:text-blue-600 transition border-t border-gray-50">
-                        <span className="text-sm font-bold">Acessar em Projetos</span>
+                        <span className="text-sm font-bold">Conhecer projeto</span>
                         <FaArrowRight />
                       </div>
                     </div>
@@ -793,37 +737,28 @@ function Dashboard() {
                 })}
                 
                 {/* Botão de Ver Mais */}
-                <div className="min-w-[320px] bg-transparent p-6 rounded-[2rem] border-2 border-dashed border-gray-300 flex flex-col justify-center items-center cursor-pointer hover:bg-gray-50 transition-colors group" onClick={() => setTab('projetos')}>
+                <button type="button" className="interactive-card min-w-[300px] bg-transparent p-6 rounded-[2rem] border-2 border-dashed border-gray-300 flex flex-col justify-center items-center cursor-pointer hover:bg-gray-50 transition-colors group" onClick={() => goTo('projetos')}>
                    <div className="bg-white p-5 rounded-full shadow-sm mb-4 group-hover:scale-110 transition-transform"><FaArrowRight className="text-[#1c2b36] text-xl"/></div>
-                   <p className="font-bold text-gray-600">Ver todos os projetos</p>
-                </div>
+                   <span className="font-bold text-gray-600">Ver todos os projetos</span>
+                </button>
               </div>
             )}
             
-            <div className="flex justify-center mt-6">
-              <button onClick={() => setTab('projetos')} className="text-sm font-bold text-blue-600 flex items-center gap-2 hover:underline bg-blue-50 px-6 py-3 rounded-full">
-                <FaInfoCircle className="text-blue-400"/> Dica: use os filtros e a busca para encontrar rapidamente seus projetos. Ir para Projetos <FaArrowRight/>
-              </button>
-            </div>
           </div>
         </>
       )}
 
       {/* --- RENDERIZAÇÃO DAS OUTRAS ABAS --- */}
       {tab !== 'inicio' && (
-        <main className="w-full px-4 md:px-12 py-32 max-w-[1400px] mx-auto min-h-screen">
+        <main className="dashboard-main" key={tab}>
           
-          <div className="flex flex-wrap items-center gap-4 mb-10 border-b-2 border-gray-200 pb-6">
-             <h2 className="text-3xl font-extrabold text-[#1c2b36] capitalize flex-1">{tab === 'equipes' ? 'Gerenciar Projetos' : tab}</h2>
-             <div className="flex flex-wrap gap-2">
-              {['projetos', 'candidaturas', user.role === 'docente' ? 'equipes' : 'murais', 'perfil']
-                .filter(item => item !== 'perfil' || user.role === 'discente') // Impede perfil de aparecer na aba pro docente
-                .map(item => (
-                <button key={item} onClick={() => setTab(item)} className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all border-2 ${tab === item ? 'bg-[#1c2b36] text-white border-[#1c2b36] shadow-md' : 'bg-transparent text-gray-500 border-transparent hover:bg-gray-100'}`}>
-                  {item === 'equipes' ? 'Equipes' : item.charAt(0).toUpperCase() + item.slice(1)}
-                </button>
-              ))}
-             </div>
+          <div className="page-heading">
+            <div>
+              <p className="section-eyebrow">{pageInfo[tab]?.label}</p>
+              <h2>{pageInfo[tab]?.title}</h2>
+              <p className="page-heading__description">{pageInfo[tab]?.description}</p>
+            </div>
+            {tab === 'projetos' && user.role === 'docente' && <button onClick={() => handleEditOrCreate(null)} className="primary-action"><FaPlus /> Criar projeto</button>}
           </div>
 
           {isLoading ? <LoadingSpinner /> : (
@@ -831,35 +766,29 @@ function Dashboard() {
               {/* ABA PROJETOS EM LISTA */}
               {tab === 'projetos' && (
                 <div className="animate-fadeIn w-full">
-                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
-                    <div className="flex-1 w-full relative">
-                      <FaSearch className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-lg" />
-                      <input type="text" placeholder="Buscar por título ou tipo..." className="w-full pl-14 pr-5 py-3.5 bg-gray-50 border-2 border-transparent rounded-xl focus:bg-white focus:border-blue-200 outline-none transition font-medium text-gray-800" value={filterText} onChange={e => setFilterText(e.target.value)} />
+                  <section className="catalog-controls" aria-label="Filtros de projetos">
+                    <div className="catalog-search-row">
+                      <label className="catalog-search"><FaSearch aria-hidden="true" /><input type="search" placeholder="Qual projeto você procura?" aria-label="Buscar projetos" value={filterText} onChange={e => setFilterText(e.target.value)} /></label>
+                      <label className="catalog-status"><FaFilter aria-hidden="true" /><span className="sr-only">Status das inscrições</span><select value={filterStatus} onChange={e => setFilterStatus(e.target.value)}><option value="ALL">Todos os status</option><option value="ABERTO">Inscrições abertas</option><option value="CONCLUIDO">Concluídos</option></select></label>
                     </div>
-                    <div className="flex items-center gap-4 w-full md:w-auto">
-                      <div className="flex items-center gap-3 bg-gray-50 rounded-xl px-5 py-2 flex-1 md:flex-none h-[52px]">
-                        <FaFilter className="text-gray-400" />
-                        <select className="bg-transparent border-none text-sm font-bold text-gray-700 outline-none w-full cursor-pointer focus:ring-0" value={filterStatus} onChange={e => setFilterStatus(e.target.value)}>
-                          <option value="ALL">Todos os Status</option>
-                          <option value="ABERTO">Vagas Abertas</option>
-                          <option value="CONCLUIDO">Concluídos</option>
-                        </select>
-                      </div>
+                    <div className="catalog-categories" role="group" aria-label="Área do projeto">
+                      {categories.map(category => <button key={category.value} aria-pressed={filterType === category.value} onClick={() => setFilterType(category.value)}>{category.label}<span>{data.projects.filter(project => category.value === 'ALL' || project.tipo === category.value).length}</span></button>)}
                     </div>
-                  </div>
+                  </section>
+                  <div className="catalog-results" aria-live="polite"><p><strong>{filteredProjects.length}</strong> {filteredProjects.length === 1 ? 'oportunidade encontrada' : 'oportunidades encontradas'}</p>{(filterText || filterType !== 'ALL' || filterStatus !== 'ALL') && <button onClick={() => { setFilterText(''); setFilterType('ALL'); setFilterStatus('ALL'); }}><FaTimes /> Limpar filtros</button>}</div>
 
                   {filteredProjects.length === 0 ? (
                     <div className="text-center py-24 bg-white rounded-[2rem] border border-gray-100 shadow-sm">
-                      <p className="text-xl text-gray-500 font-bold">Nenhum projeto encontrado.</p>
+                      <FaSearch className="mx-auto text-3xl text-slate-300 mb-5" /><h3 className="text-xl text-slate-700 font-bold">Nenhum projeto encontrado</h3><p className="text-sm text-slate-500 mt-2">Tente outra busca ou escolha uma área diferente.</p>
                     </div>
                   ) : (
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full">
+                    <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 w-full">
                       {filteredProjects.map(p => {
                         const expired = checkExpired(p.prazo_inscricao);
                         return (
-                          <div key={p.id} className={`bg-white p-8 rounded-[2rem] shadow-sm border-2 hover:shadow-xl transition-all duration-300 flex flex-col group h-full ${expired || p.status === 'CONCLUIDO' ? 'border-gray-100 bg-gray-50/50' : 'border-gray-100 hover:border-[#1c2b36]'}`}>
+                          <div key={p.id} className={`project-card bg-white p-8 rounded-[2rem] shadow-sm border-2 hover:shadow-xl transition-all duration-300 flex flex-col group h-full ${expired || p.status === 'CONCLUIDO' ? 'border-gray-100 bg-gray-50/50' : 'border-gray-100 hover:border-[#1c2b36]'}`}>
                             <div className="flex justify-between items-start mb-5">
-                              <span className="text-[10px] font-extrabold text-[#1c2b36] bg-blue-50 px-3 py-1.5 rounded-lg uppercase tracking-widest">{p.tipo || 'PESQUISA'}</span>
+                              <span className="text-[10px] font-extrabold text-[#1c2b36] bg-blue-50 px-3 py-1.5 rounded-lg uppercase tracking-widest">{projectTypes[p.tipo] || 'Pesquisa'}</span>
                               <StatusBadge status={p.status} expired={expired} />
                             </div>
                             <h3 className="font-extrabold text-xl text-gray-900 mb-4 group-hover:text-blue-700 transition line-clamp-2">{p.titulo}</h3>
@@ -869,7 +798,7 @@ function Dashboard() {
                             </div>
                             
                             <div className="mt-auto space-y-3">
-                              <button onClick={() => setViewProj(p)} className="w-full py-3 rounded-2xl border-2 border-gray-200 text-gray-700 font-bold hover:bg-gray-50 transition text-sm">Ver Detalhes</button>
+                              <button onClick={(event) => openProject(p, event)} className="w-full py-3 rounded-2xl border-2 border-gray-200 text-gray-700 font-bold hover:bg-gray-50 transition text-sm">Ver Detalhes</button>
                               
                               {user.role === 'docente' && p.status !== 'CONCLUIDO' && (
                                 <div className="grid grid-cols-2 gap-2">
@@ -884,7 +813,7 @@ function Dashboard() {
 
                               {user.role === 'discente' && myStatusInProject(p.id) && (
                                 <button disabled className="w-full py-3 rounded-2xl bg-gray-100 text-gray-500 font-bold shadow-sm transition text-sm border-2 border-gray-200 flex items-center justify-center gap-2">
-                                  <FaClock/> Aguardando
+                                  {myStatusInProject(p.id) === 'ACEITA' ? <FaCheckCircle /> : <FaClipboardList />} {applicationLabels[myStatusInProject(p.id)] || 'Candidatura enviada'}
                                 </button>
                               )}
                             </div>
@@ -953,11 +882,13 @@ function Dashboard() {
                     {searchResults.length > 0 && (
                       <ul className="mt-6 border-2 border-gray-100 rounded-2xl overflow-hidden divide-y divide-gray-100">
                         {searchResults.map(u => (
-                          <li key={u.id} className="flex justify-between items-center bg-white p-4 hover:bg-gray-50 cursor-pointer" onClick={() => setViewStudent(u)}>
+                          <li key={u.id}>
+                            <button type="button" className="w-full flex justify-between items-center text-left bg-white p-4 hover:bg-gray-50" onClick={() => setViewStudent(u)}>
                             <div className="flex items-center gap-4">
                                <div className="w-10 h-10 bg-[#243B53] text-white rounded-xl flex items-center justify-center font-bold">{u.nome?.charAt(0) || 'A'}</div>
                                <div><p className="font-bold text-gray-900">{u.nome}</p><p className="text-xs text-gray-500">{u.email}</p></div>
                             </div>
+                            </button>
                           </li>
                         ))}
                       </ul>
@@ -974,7 +905,7 @@ function Dashboard() {
                       <div key={p.id} className="bg-white rounded-[2rem] shadow-lg border border-gray-100 overflow-hidden">
                         <div className="p-8 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
                           <div>
-                            <span className="text-[10px] font-extrabold text-[#1c2b36] bg-blue-50 px-3 py-1 rounded-md uppercase tracking-widest">{p.tipo || 'PESQUISA'}</span>
+                            <span className="text-[10px] font-extrabold text-[#1c2b36] bg-blue-50 px-3 py-1 rounded-md uppercase tracking-widest">{projectTypes[p.tipo] || 'Pesquisa'}</span>
                             <h3 className="font-extrabold text-2xl text-gray-900 mt-3">{p.titulo}</h3>
                           </div>
                           <span className="text-sm font-bold text-gray-700 bg-white px-5 py-3 rounded-2xl border border-gray-200 shadow-sm">
@@ -989,10 +920,10 @@ function Dashboard() {
                               {(p.applications || []).filter(a => a.status === 'ACEITA').length === 0 ? <p className="text-sm text-gray-400 italic">Equipe vazia.</p> : 
                                 (p.applications || []).filter(a => a.status === 'ACEITA').map(m => (
                                   <div key={m.id} className="flex items-center justify-between p-4 rounded-2xl border border-gray-100 bg-white hover:shadow-md transition">
-                                    <div className="flex items-center gap-3 cursor-pointer" onClick={() => setViewStudent(m.discente)}>
+                                    <button className="flex items-center gap-3 text-left" onClick={() => setViewStudent(m.discente)}>
                                       <div className="w-10 h-10 bg-gray-100 text-[#1c2b36] rounded-xl flex items-center justify-center font-extrabold">{m.discente?.nome?.charAt(0) || 'A'}</div>
                                       <div><p className="font-bold text-sm text-gray-900">{m.discente?.nome}</p></div>
-                                    </div>
+                                    </button>
                                     <button onClick={() => manageApp(m.id, 'RECUSADA', true)} className="text-red-500 hover:bg-red-50 p-2 rounded-lg transition" title="Remover"><FaTimes/></button>
                                   </div>
                               ))}
@@ -1009,7 +940,7 @@ function Dashboard() {
                                 {p.mural_posts.slice(0, 2).map(post => (
                                    <div key={post.id} className="bg-white p-3 rounded-xl border border-gray-100 text-xs text-gray-600 line-clamp-2">{post.content}</div>
                                 ))}
-                                {p.mural_posts.length > 2 && <p className="text-xs text-center text-blue-500 font-bold cursor-pointer hover:underline" onClick={() => setViewProj(p)}>Ver todos ({p.mural_posts.length})</p>}
+                                {p.mural_posts.length > 2 && <button className="text-xs text-center text-blue-500 font-bold hover:underline" onClick={(event) => openProject(p, event)}>Ver todos ({p.mural_posts.length})</button>}
                               </div>
                             )}
                           </div>
@@ -1023,8 +954,10 @@ function Dashboard() {
               {/* ABA CANDIDATURAS */}
               {tab === 'candidaturas' && (
                 <div className="max-w-6xl mx-auto bg-white rounded-[2rem] shadow-lg border border-gray-100 overflow-hidden">
-                  <div className="bg-[#1c2b36] p-8 text-white">
-                      <h3 className="text-2xl font-extrabold">{user.role === 'discente' ? 'Minhas Candidaturas' : 'Gerenciar Candidaturas'}</h3>
+                  <div className="applications-summary" aria-label="Resumo das candidaturas">
+                    <div><strong>{data.applications.length}</strong><span>No total</span></div>
+                    <div><strong>{data.applications.filter(application => application.status === 'PENDENTE').length}</strong><span>Em análise</span></div>
+                    <div><strong>{data.applications.filter(application => application.status === 'ACEITA').length}</strong><span>Aprovadas</span></div>
                   </div>
                   <div className="divide-y divide-gray-100 p-4">
                       {(data.applications || []).length === 0 ? <p className="text-center py-12 text-gray-400 font-bold">Nenhum registro encontrado.</p> : 
@@ -1032,7 +965,7 @@ function Dashboard() {
                           <div key={app.id} className="p-6 hover:bg-gray-50 transition flex flex-col md:flex-row justify-between items-center gap-4 rounded-xl">
                               <div className="flex-1 w-full">
                                   <p className="font-extrabold text-gray-900 text-lg">{app.project?.titulo}</p>
-                                  {user.role === 'docente' && <p className="text-sm text-blue-600 font-bold cursor-pointer mt-1 flex items-center gap-2" onClick={() => setViewStudent(app.discente)}><FaUserCircle/> Candidato: {app.discente?.nome}</p>}
+                                  {user.role === 'docente' && <button className="text-sm text-blue-600 font-bold mt-1 flex items-center gap-2" onClick={() => setViewStudent(app.discente)}><FaUserCircle/> Candidato: {app.discente?.nome}</button>}
                                   <p className="text-sm text-gray-500 mt-3 bg-gray-100 p-3 rounded-xl border border-gray-200 italic">"{app.mensagem}"</p>
                               </div>
                               <div className="flex flex-col items-end gap-3 w-full md:w-auto mt-4 md:mt-0">
@@ -1263,16 +1196,11 @@ function Dashboard() {
 
       {/* MODAL DE VISUALIZAR DETALHES DO PROJETO */}
       {viewProj && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex justify-center items-center z-[100] p-4 transition-opacity">
-          <div className="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative animate-slideIn custom-scrollbar">
-            <button onClick={() => setViewProj(null)} className="absolute top-6 right-6 text-gray-400 hover:text-[#1c2b36] transition bg-gray-100 p-3 rounded-2xl">
-              <FaTimes size={20} />
-            </button>
-            
+        <ProjectDialog title={viewProj.titulo} origin={projectOrigin} onClose={() => setViewProj(null)} onHome={() => { setViewProj(null); goTo('inicio'); }}>
             <div className="flex flex-col md:flex-row justify-between items-start mb-8 border-b-2 border-gray-100 pb-6 pr-12 gap-4">
               <div>
                 <div className="mb-3 flex items-center gap-3">
-                  <span className="bg-[#1c2b36] text-white px-4 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-widest">{viewProj.tipo || 'PESQUISA'}</span>
+                  <span className="bg-[#1c2b36] text-white px-4 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-widest">{projectTypes[viewProj.tipo] || 'Pesquisa'}</span>
                   <StatusBadge status={viewProj.status} expired={checkExpired(viewProj.prazo_inscricao)} />
                 </div>
                 <h2 className="text-4xl font-extrabold text-gray-900 tracking-tight">{viewProj.titulo}</h2>
@@ -1321,12 +1249,11 @@ function Dashboard() {
 
               {user.role === 'discente' && myStatusInProject(viewProj.id) && (
                 <button disabled className="bg-gray-100 text-gray-500 px-12 py-5 rounded-2xl font-bold border-2 border-gray-200 w-full md:w-auto text-lg flex items-center justify-center gap-3">
-                  <FaClock/> Candidatura em Análise
+                  {myStatusInProject(viewProj.id) === 'ACEITA' ? <FaCheckCircle /> : <FaClipboardList />} {applicationLabels[myStatusInProject(viewProj.id)] || 'Candidatura enviada'}
                 </button>
               )}
             </div>
-          </div>
-        </div>
+        </ProjectDialog>
       )}
 
       {/* MODAL DE VISUALIZAR PERFIL DO ALUNO */}
